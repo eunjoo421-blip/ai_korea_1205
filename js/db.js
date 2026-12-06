@@ -76,8 +76,8 @@
   const isAdmin = () => onAdminPage() && sessionStorage.getItem(ADMIN_KEY) === "1";
   /* 관리자 비밀번호 확인 — 코드에는 평문이 아니라 PBKDF2 해시만 있습니다.
      (브라우저에서 확인하므로 강한 보안 수단은 아닙니다. server.py 는 같은 비밀번호로 관리자 토큰을 따로 발급합니다.) */
-  const ADMIN_SALT = "cjh-admin-v1:43a4a256b78ca4d2";
-  const ADMIN_HASH = "c6675bebe21567072d37d80977c44f1d8f762a44a3fd51f81f844f1bdf64e125";
+  const ADMIN_SALT = "cjh-admin-v1:aaa15a61085d8e4e";
+  const ADMIN_HASH = "2c180fa30a54bf8b8b52dae0b0f1e1854d1ed18ffd801d51f57a1afd43d2d6dc";
   async function pbkdf2(pw, salt) {
     if (!(window.crypto && crypto.subtle)) fail("이 브라우저에서는 관리자 로그인을 확인할 수 없습니다. (https 또는 localhost 로 접속해 주세요)");
     const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
