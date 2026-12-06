@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인공지능활용영어교수법</title>
+  <meta name="description" content="고려대학교 영어교육학과 인공지능활용영어교수법 강의 소개·운영 플랫폼" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/platform.css" />
+  <link rel="stylesheet" href="css/quiz.css" />
+</head>
+<body>
+  <!-- 고정 헤더 -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">
+        <span class="logo__mark">🌸</span>
+        <span class="logo__text" data-bind="site.logoText"></span>
+      </a>
+      <div class="nav-panel" id="navPanel">
+        <nav class="nav" id="nav" aria-label="주 메뉴"></nav>
+        <div class="header__tools">
+          <a class="btn btn--ghost btn--sm" id="navSignup" href="#signup">회원가입</a>
+          <a class="btn btn--primary btn--sm" id="navCta" href="#classroom">내 강의실</a>
+        </div>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navPanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 첫 화면 -->
+    <!-- 첫 화면 : 모션 그래픽 슬라이드 (내용은 config.js 의 hero.slides) -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="소개 슬라이드">
+      <div class="petals" aria-hidden="true"></div>
+      <div class="hero__slides" id="heroSlides"></div>
+      <div class="container hero__controls" id="heroControls" hidden>
+        <button type="button" class="hero__ctrl" data-hero="prev" aria-label="이전 슬라이드">‹</button>
+        <div class="hero__dots" id="heroDots"></div>
+        <button type="button" class="hero__ctrl" data-hero="next" aria-label="다음 슬라이드">›</button>
+        <button type="button" class="hero__ctrl hero__ctrl--pause" data-hero="pause" aria-label="자동 넘김 멈춤">❚❚</button>
+      </div>
+    </section>
+
+    <!-- 소개 -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title" data-bind="overview.heading"></h2>
+        <p class="section__lead" data-bind="overview.lead"></p>
+        <div class="grid grid--4" id="overviewList"></div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- 강의 장점 슬라이드 -->
+    <section class="section section--tint">
+      <div class="container">
+        <h2 class="section__title" data-bind="advantages.heading"></h2>
+        <div class="slider" id="slider">
+          <button class="slider__btn slider__btn--prev" aria-label="이전 슬라이드">‹</button>
+          <div class="slider__viewport"><div class="slider__track" id="sliderTrack"></div></div>
+          <button class="slider__btn slider__btn--next" aria-label="다음 슬라이드">›</button>
+          <div class="slider__dots" id="sliderDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 회원가입 (내용은 config.js 의 signup) -->
+    <section class="section" id="signup">
+      <div class="container">
+        <h2 class="section__title" data-bind="signup.heading"></h2>
+        <p class="section__lead" data-bind="signup.lead"></p>
+        <div class="signup">
+          <ul class="signup__benefits" id="signupBenefits"></ul>
+          <div id="signupApp"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 커리큘럼 (과목별) -->
+    <section class="section" id="curriculum">
+      <div class="container">
+        <h2 class="section__title" data-bind="sections.curriculum.heading"></h2>
+        <p class="section__lead" data-bind="sections.curriculum.lead"></p>
+        <div class="course-tabs" data-course-tabs></div>
+        <div id="curriculumApp"></div>
+      </div>
+    </section>
+
+    <!-- eBook 뷰어 (과목별): 관리자 「AI 페이지 생성 → eBook(전체 주차 한번에)」으로 만든 공개 eBook을 embed(iframe)로 보여 줍니다 -->
+    <section class="section section--ebook" id="ebook">
+      <div class="container">
+        <h2 class="section__title" data-bind="sections.ebook.heading"></h2>
+        <p class="section__lead" data-bind="sections.ebook.lead"></p>
+        <div class="course-tabs" data-course-tabs></div>
+        <div id="ebookShelf"></div>
+      </div>
+    </section>
+
+    <!-- 달력 (과목별) -->
+    <section class="section section--tint" id="calendar">
+      <div class="container">
+        <h2 class="section__title" data-bind="sections.calendar.heading"></h2>
+        <p class="section__lead" data-bind="sections.calendar.lead"></p>
+        <div class="course-tabs" data-course-tabs></div>
+        <div id="calendarApp"></div>
+      </div>
+    </section>
+
+    <!-- 수강 안내 + 수강 신청서 -->
+    <section class="section" id="guide">
+      <div class="container">
+        <h2 class="section__title" data-bind="guide.heading"></h2>
+        <p class="section__lead" data-bind="guide.lead"></p>
+        <ol class="steps" id="guideSteps"></ol>
+        <div class="guide-bottom">
+          <div class="card">
+            <h3 class="card__heading">평가 기준</h3>
+            <div id="evaluation"></div>
+          </div>
+          <div class="card">
+            <h3 class="card__heading" data-bind="materials.heading"></h3>
+            <ul class="materials" id="materials"></ul>
+          </div>
+        </div>
+
+        <div id="apply" class="apply-wrap">
+          <div class="course-tabs" data-course-tabs></div>
+          <div id="applyApp"></div>
+        </div>
+        <div class="center"><a class="btn btn--ghost" id="enrollLink" target="_blank" rel="noopener"></a></div>
+
+        <h3 class="sub-title" data-bind="aiTools.heading"></h3>
+        <div class="grid grid--4" id="tools"></div>
+      </div>
+    </section>
+
+    <!-- 내 강의실 -->
+    <section class="section section--tint" id="classroom">
+      <div class="container">
+        <h2 class="section__title" data-bind="sections.classroom.heading"></h2>
+        <p class="section__lead" data-bind="sections.classroom.lead"></p>
+        <div class="course-tabs" data-course-tabs></div>
+        <div id="classroomApp"></div>
+      </div>
+    </section>
+
+    <!-- 참여 (실시간 투표) -->
+    <section class="section" id="participate">
+      <div class="container">
+        <h2 class="section__title" data-bind="sections.participate.heading"></h2>
+        <p class="section__lead" data-bind="sections.participate.lead"></p>
+        <div class="course-tabs" data-course-tabs></div>
+        <!-- 실시간 퀴즈 입장 (PIN) — 투표와 별개 -->
+        <div class="qz-join-card">
+          <span class="qz-join-card__icon" aria-hidden="true">🎮</span>
+          <div class="qz-join-card__text"><h3>실시간 퀴즈 참여</h3><p>수업 중 화면에 보이는 QR 코드를 찍거나 PIN 6자리를 입력하세요. 로그인 없이 성명·학번으로 입장합니다.</p></div>
+          <form action="quiz.html" method="get"><input name="pin" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="PIN" aria-label="퀴즈 PIN" required><button class="btn btn--primary" type="submit">입장</button></form>
+        </div>
+        <div id="pollApp"></div>
+      </div>
+    </section>
+
+    <!-- AI 학습 지원 (과목별) -->
+    <section class="section section--tint" id="learning">
+      <div class="container">
+        <h2 class="section__title" data-bind="sections.learning.heading"></h2>
+        <p class="section__lead" data-bind="sections.learning.lead"></p>
+        <div class="course-tabs" data-course-tabs></div>
+        <div id="learningApp"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <h2 class="section__title" data-bind="faq.heading"></h2>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-bind="footer.text"></p>
+      <p class="footer__copy" data-bind="footer.copyright"></p>
+      <p class="footer__copy"><a href="admin.html">교수자 관리 화면</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/ai-local.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/ai-view.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/curriculum.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/ebook-section.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/signup.js"></script>
+  <script src="js/apply.js"></script>
+  <script src="js/classroom.js"></script>
+  <script src="js/poll.js"></script>
+  <script src="js/learning.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>

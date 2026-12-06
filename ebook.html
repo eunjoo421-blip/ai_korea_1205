@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eBook | 인공지능활용영어교수법</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/platform.css" />
+  <link rel="stylesheet" href="css/ebook.css" />
+  <script>
+    /* embed=1 이면 사이트 머리글·바닥글 없이 뷰어만 (다른 페이지의 iframe 안에서 쓰는 형식) */
+    if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add("eb-embed");
+  </script>
+</head>
+<body class="eb-page">
+  <header class="header is-scrolled eb-site" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo"><span class="logo__mark">🌸</span><span class="logo__text" id="ebLogo"></span></a>
+      <a class="btn btn--ghost btn--sm" href="index.html#ebook">← eBook 목록</a>
+    </div>
+  </header>
+  <main class="eb-main">
+    <div id="ebookApp" class="eb-root" aria-live="polite"><p class="empty"><span class="spin"></span> 불러오는 중…</p></div>
+  </main>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/ebook.js"></script>
+</body>
+</html>
