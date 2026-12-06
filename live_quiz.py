@@ -5,7 +5,7 @@ server.py 에 붙는 실시간 퀴즈 경로 (카훗 형식)
   /api/live/play  (토큰 없이 공개)    학생 입장(성명 · 학번) · 진행 상태 · 답 보내기
 
   - 진행 상태는 이 서버 메모리에만 있습니다(서버를 끄면 사라짐). 끝난 뒤 결과는 관리자 화면이 교과목에 저장합니다.
-  - 학생 화면에는 정답을 공개 전까지 보내지 않습니다. 점수는 서버 시각으로 계산합니다(빨리 맞힐수록 높음).
+  - 학생 화면에는 정답을 공개 전까지 보내지 않습니다. 점수는 문항당 1점(맞히면 1점)이고, 같은 점수면 서버 시각 기준으로 빨리 답한 사람이 앞 순위입니다.
   - 학생 휴대폰에서 접속하려면 같은 Wi-Fi 에서  python server.py --lan  으로 실행합니다.
     (그때도 다른 기기에는 퀴즈 화면과 /api/live/play 만 열립니다 — server.py 참고)
 """
@@ -24,6 +24,7 @@ PINS: dict[str, str] = {}              # pin → id
 MAX_PLAYERS = 300
 MAX_QUESTIONS = 30
 KEEP = 6 * 3600                        # 6시간 지난 퀴즈는 정리
+POINTS_PER_QUESTION = 1                # 문항당 배점 (맞히면 1점)
 
 
 def _now() -> float:
@@ -83,7 +84,9 @@ def _tick(z: dict) -> None:
 
 
 def _ranked(z: dict) -> list[dict]:
-    ps = sorted(z["players"].values(), key=lambda p: (-p["score"], p["joinedAt"]))
+    # 점수가 같으면 맞힌 문항에 답한 시간 합이 짧은 사람이 앞 순위
+    fast = lambda p: sum(a["ms"] for a in p["answers"].values() if a["correct"])  # noqa: E731
+    ps = sorted(z["players"].values(), key=lambda p: (-p["score"], fast(p), p["joinedAt"]))
     return ps
 
 
@@ -262,8 +265,7 @@ def routes(*, ApiError, rate_limit):  # noqa: N803
                     raise ApiError(400, "잘못된 보기입니다.")
                 ms = int((_now() - z["qStartedAt"]) * 1000)
                 correct = opt == q["answer"]
-                lim = z["timeLimit"] * 1000
-                points = round(1000 * (1 - min(ms, lim) / lim / 2)) if correct else 0
+                points = POINTS_PER_QUESTION if correct else 0
                 p["answers"][q_i] = {"option": opt, "correct": correct, "points": points, "ms": ms}
                 p["score"] += points
                 _tick(z)

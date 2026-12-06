@@ -2,7 +2,7 @@
 (function () {
   // 웹앱 버전 — 수정할 때마다 올립니다 (기록: CHANGELOG.md)
   //   MAJOR: 구조가 크게 바뀜 · MINOR: 기능 · 디자인 추가 · PATCH: 오류 수정 · 문구 수정
-  const APP_VERSION = "2.2.1";
+  const APP_VERSION = "2.3.0";
   window.APP_VERSION = APP_VERSION;
   function esc(s) {
     return String(s == null ? "" : s)

@@ -24,11 +24,16 @@ window.LiveHost = (() => {
 
     let st = st0, timer = null, busy = false, saved = false, view = "", showQr = false;
     const stop = () => { if (timer) clearTimeout(timer); timer = null; };
+    // 배경음악: 문항이 제시되는 동안(question)만 재생, 정답 공개 · 결과 화면에서는 멈춤
+    const Music = window.QuizMusic || null;
+    const syncMusic = () => { if (Music) (root && st.status === "question" ? Music.play() : Music.stop()); };
+    root.addEventListener("pointerdown", () => Music && Music.unlock());
 
     async function close() {
       if (st.status !== "ended" && !(await Engage.ask("퀴즈를 끝내고 진행 화면을 닫을까요?\n학생 화면도 종료됩니다.", { title: "퀴즈 닫기", ok: "닫기" }))) return;
       if (st.status === "ended" && !saved && st.playerCount && !(await Engage.ask("결과를 저장하지 않았습니다. 그래도 닫을까요?", { title: "결과 미저장", ok: "저장하지 않고 닫기" }))) return;
       stop();
+      if (Music) Music.stop();
       try { await host("close", { id: st.id }); } catch (e) { /* 이미 정리됨 */ }
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       root.remove(); root = null;
@@ -61,6 +66,7 @@ window.LiveHost = (() => {
         ${st.status === "ended" ? `<button type="button" class="lq-go" data-save ${saved ? "disabled" : ""}>${saved ? "✔ 저장됨" : "결과 저장"}</button>` : ""}
         ${st.status !== "ended" && st.status !== "lobby" ? `<button type="button" class="lq-ghost" data-act="end">퀴즈 끝내기</button>` : ""}
         ${st.status === "question" || st.status === "reveal" ? `<button type="button" class="lq-ghost" data-qr aria-pressed="${showQr}">${showQr ? "QR 숨기기" : "📱 입장 QR"}</button>` : ""}
+        ${Music ? `<button type="button" class="lq-ghost" data-music aria-pressed="${!Music.muted}">${Music.muted ? "🔇 음악 켜기" : "🎵 음악 끄기"}</button>` : ""}
         <button type="button" class="lq-ghost" data-fs>전체화면</button>
         <button type="button" class="lq-ghost" data-close aria-label="닫기">✕ 닫기</button>
       </div>`;
@@ -86,7 +92,7 @@ window.LiveHost = (() => {
           <div class="lq-players">
             <h3>입장한 학생 ${st.playerCount}명</h3>
             <div class="lq-names">${st.players.map((p) => `<span>${esc(p.name)}</span>`).join("") || `<p style="opacity:.8">학생이 성명 · 학번을 입력하고 입장하면 여기에 나타납니다…</p>`}</div>
-            <p style="opacity:.8;margin-top:18px">문항 ${st.total}개 · 문항당 ${st.timeLimit}초 · 빨리 맞힐수록 높은 점수(최대 1,000점)</p>
+            <p style="opacity:.8;margin-top:18px">문항 ${st.total}개 · 문항당 ${st.timeLimit}초 · 문항당 1점(같은 점수면 빨리 답한 순)</p>
           </div>
         </div>`;
       }
@@ -113,7 +119,8 @@ window.LiveHost = (() => {
 
     function render() {
       // 문항 진행 중에는 숫자만 바꿔 깜빡임을 줄임
-      const key = `${st.status}:${st.current}:${st.playerCount}:${saved}:${showQr}`;
+      syncMusic();
+      const key = `${st.status}:${st.current}:${st.playerCount}:${saved}:${showQr}:${Music ? Music.muted : ""}`;
       if (key === view) {
         const l = root.querySelector("[data-left]"); if (l) l.textContent = Math.ceil(st.timeLeft / 1000);
         const a = root.querySelector("[data-ans]"); if (a) a.textContent = st.answered;
@@ -128,6 +135,7 @@ window.LiveHost = (() => {
       root.querySelector("[data-fs]").onclick = () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {});
       const sv = root.querySelector("[data-save]"); if (sv) sv.onclick = save;
       const qb = root.querySelector("[data-qr]"); if (qb) qb.onclick = () => { showQr = !showQr; view = ""; render(); };
+      const mb = root.querySelector("[data-music]"); if (mb) mb.onclick = () => { Music.setMuted(!Music.muted); view = ""; render(); };
     }
 
     async function poll() {
